@@ -28,7 +28,12 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
       - run: uv export --format requirements-txt --no-dev --no-emit-project > requirements.txt
-      - run: uvx pip-audit -r requirements.txt --no-deps --disable-pip
+      # No fixed releases yet; remove each ignore when its fix ships (issue #28).
+      # GHSA-rr9w-vmjp-9cg9: pillow ImageMath crash on a crafted TIFF. Nothing here imports PIL;
+      # it only comes in as a dependency (plots), and no untrusted image is opened.
+      - run: >-
+          uvx pip-audit -r requirements.txt --no-deps --disable-pip
+          --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
   secrets:
     runs-on: ubuntu-latest
