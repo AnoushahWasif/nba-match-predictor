@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-SEASONS = tuple(f"{y}-{str(y + 1)[-2:]}" for y in range(2014, 2025))
+SEASONS = tuple(f"{y}-{str(y + 1)[-2:]}" for y in range(2014, 2026))
 REQUIRED = (
     "SEASON_ID", "TEAM_ID", "TEAM_ABBREVIATION", "GAME_ID", "GAME_DATE", "MATCHUP", "WL", "PTS",
 )  # fmt: skip

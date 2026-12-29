@@ -24,13 +24,15 @@ def wilson(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
 TRAIN = ("2014-15", "2015-16", "2016-17", "2017-18", "2018-19", "2019-20")
 VALIDATION = ("2020-21", "2021-22")
 TEST = ("2022-23", "2023-24", "2024-25")
+# Finished after the test seasons were scored. Only fresh.py reads it.
+FRESH = "2025-26"
 N_BOOT = 2000
 
 
 def split(table: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Train, validation and test by season (decision 2). Any other season is an error, so a
-    new download can't slip rows into the wrong split."""
-    unknown = set(table["season"]) - set(TRAIN + VALIDATION + TEST)
+    """Train, validation and test by season (decision 2). The fresh season is left out of all
+    three, and any other season is an error, so a new download can't slip rows into a split."""
+    unknown = set(table["season"]) - {*TRAIN, *VALIDATION, *TEST, FRESH}
     if unknown:
         raise ValueError(f"seasons outside the split: {sorted(unknown)}")
     return tuple(table[table["season"].isin(s)] for s in (TRAIN, VALIDATION, TEST))
