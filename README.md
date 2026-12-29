@@ -7,7 +7,7 @@ The point is to do time-series prediction without leaking the future:
 - models are compared on log loss with paired intervals, not on accuracy;
 - the last three seasons were scored once, at the end.
 
-**Result:** a from-scratch Elo rating gets **64.9%** of 3,690 test-season games right (95% CI 63.4 to 66.5), with log loss 0.624. Logistic regression and gradient boosting on 12 features couldn't measurably beat it. A back-to-back adjustment beat it on the test seasons, but not on 2025-26, a season kept for that one decision, so the tool stays on plain Elo.
+**Result:** a from-scratch Elo rating gets **64.9%** of 3,690 test-season games right (95% CI 63.4 to 66.5), with log loss 0.624. Logistic regression and gradient boosting on 12 features couldn't measurably beat it. A back-to-back adjustment beat it on the test seasons, but not on 2025-26, a newer season used only for that decision, so the tool stays on plain Elo.
 
 ## Demo
 
