@@ -7,7 +7,7 @@ The point is to do time-series prediction without leaking the future:
 - models are compared on log loss with paired intervals, not on accuracy;
 - the last three seasons were scored once, at the end.
 
-**Result:** a from-scratch Elo rating gets **64.9%** of 3,690 test-season games right (95% CI 63.4 to 66.5), with log loss 0.624. Logistic regression and gradient boosting on 12 features couldn't measurably beat it. The one addition that helped, a back-to-back adjustment, was declared before the test set was opened, and the test seasons confirmed it.
+**Result:** a from-scratch Elo rating gets **64.9%** of 3,690 test-season games right (95% CI 63.4 to 66.5), with log loss 0.624. Logistic regression and gradient boosting on 12 features couldn't measurably beat it. A back-to-back adjustment beat it on the test seasons, but not on 2025-26, a season kept for that one decision, so the tool stays on plain Elo.
 
 ## Demo
 
@@ -47,7 +47,17 @@ Test (2022-23 to 2024-25, 3,690 games, scored once):
 | **Elo (what the CLI uses)** | **0.624** (0.612 to 0.636) | **64.9%** (63.4 to 66.5) |
 | Elo + back-to-back adjustment (declared beforehand) | 0.621 | 65.6% |
 
-On test, the adjustment beats plain Elo by 0.0013 to 0.0041 log loss, an interval clear of zero. The CLI still uses plain Elo, because switching after seeing the test score would mean choosing the model on the test set. It's the obvious next step.
+On test, the adjustment beats plain Elo by 0.0013 to 0.0041 log loss, an interval clear of zero. Switching the CLI on that result would have meant choosing the model on the test set, so I left the decision to a season nothing here had used.
+
+**2025-26 (1,230 games, scored once).** The rule was [written down](https://github.com/AnoushahWasif/nba-match-predictor/issues/31) before the season was downloaded: switch only if the adjustment's log loss is lower, with nothing refitted.
+
+| Model | Log loss | Accuracy |
+|---|---|---|
+| Always home | 0.688 | 55.5% |
+| **Elo (what the CLI uses)** | **0.6008** (0.578 to 0.622) | **68.1%** (65.6 to 70.9) |
+| Elo + back-to-back adjustment | 0.6011 | 68.5% |
+
+The gain didn't hold, so the CLI stays on plain Elo. The difference is 0.0003, with an interval from −0.0023 to +0.0028. That doesn't prove the adjustment is useless: only 301 games had one tired team, and one season is too noisy to rule out a small gain. The adjustment picked slightly more winners, but the rule was log loss.
 
 What the work found:
 
@@ -65,7 +75,7 @@ What the work found:
 ## Features
 
 - `nba predict`: home win probability from plain Elo, for any date covered by the cache, with back-to-back status shown.
-- `nba holdout`: scores the test seasons and refuses to run a second time.
+- `nba holdout` and `make fresh`: score the test seasons and 2025-26, and refuse to run a second time.
 - Leakage tests:
   - cut the data at a date, rebuild, and nothing before the cut may change;
   - change one result, and nothing up to that date may change. The test also checks that later games do change, so it can fail.
@@ -95,7 +105,7 @@ Twelve decisions with their reasons, plus a STRIDE threat model, are in [docs/AR
 
 ## Data
 
-Team game logs from stats.nba.com through [nba_api](https://github.com/swar/nba_api) (MIT), an unofficial client. There are 11 regular seasons (2014-15 to 2024-25), 13,209 games, and none were dropped. The data is subject to NBA.com's terms of use: it's downloaded by a script, used for this non-commercial project, and never committed or re-hosted. Test fixtures are made-up games.
+Team game logs from stats.nba.com through [nba_api](https://github.com/swar/nba_api) (MIT), an unofficial client. There are 12 regular seasons (2014-15 to 2025-26), 14,439 games, and none were dropped. The data is subject to NBA.com's terms of use: it's downloaded by a script, used for this non-commercial project, and never committed or re-hosted. Test fixtures are made-up games.
 
 ## Quick start
 
@@ -114,10 +124,10 @@ make lint test
 ## Structure
 
 ```text
-src/nba_predictor/  collect, games, features, elo, evaluate, baselines, train, ablation, holdout, cli
+src/nba_predictor/  collect, games, features, elo, evaluate, baselines, train, ablation, holdout, fresh, cli
 notebooks/          01 home advantage · 02 features · 03 rest and Elo · 04 baselines · 05 models · 06 ablation · 07 seasons and upsets
-reports/            JSON results (including holdout.json) and figures
-tests/              110 tests, including the leakage tests, bad API responses and CLI errors
+reports/            JSON results (including holdout.json and fresh_season.json) and figures
+tests/              117 tests, including the leakage tests, bad API responses and CLI errors
 docs/               ARCHITECTURE.md
 ```
 
