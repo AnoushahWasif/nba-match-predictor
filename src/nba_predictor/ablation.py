@@ -45,6 +45,7 @@ def feature_sets() -> dict[str, list[str]]:
 
 
 REST_ADJUST = ["home_b2b", "away_b2b"]
+ADJUSTED = "plain Elo + back-to-back adjustment"
 
 
 class EloRestAdjustment:
@@ -72,6 +73,17 @@ class EloRestAdjustment:
         p = 1 / (1 + np.exp(-z))
         return np.column_stack([1 - p, p])
 
+    @classmethod
+    def from_report(cls, path: Path) -> "EloRestAdjustment":
+        """The coefficients fitted on the training seasons, as committed. Nothing is refitted."""
+        saved = json.loads(path.read_text())["sets"][ADJUSTED]["coefficients"]
+        coef = np.array([saved[name] for name in ("intercept", *REST_ADJUST)], float)
+        if not np.isfinite(coef).all():
+            raise ValueError(f"{path}: coefficients must be finite numbers")
+        out = cls()
+        out.coef_ = coef
+        return out
+
     @staticmethod
     def _design(x: pd.DataFrame) -> np.ndarray:
         return np.column_stack([np.ones(len(x)), x[REST_ADJUST].to_numpy(float)])
@@ -98,7 +110,7 @@ def main(out: Path = Path("reports/ablation.json")) -> dict:
         }
     adjust = EloRestAdjustment().fit(x_train, y_train)
     p = adjust.predict_proba(x_val)[:, 1]
-    rows["plain Elo + back-to-back adjustment"] = {
+    rows[ADJUSTED] = {
         "features": ["elo_logit (fixed)", *REST_ADJUST],
         "coefficients": dict(
             zip(["intercept", *REST_ADJUST], np.round(adjust.coef_, 4).tolist(), strict=True)

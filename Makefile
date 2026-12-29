@@ -34,3 +34,7 @@ train:
 
 ablation:
 	uv run python -m nba_predictor.ablation
+
+# Scores 2025-26, once (decision 13).
+fresh:
+	uv run python -m nba_predictor.fresh

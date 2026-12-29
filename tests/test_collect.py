@@ -26,8 +26,8 @@ def payload(season="2023-24", games=collect.MIN_GAMES):
 
 
 def test_seasons_are_the_agreed_range():
-    assert collect.SEASONS[0] == "2014-15" and collect.SEASONS[-1] == "2024-25"
-    assert len(collect.SEASONS) == 11
+    assert collect.SEASONS[0] == "2014-15" and collect.SEASONS[-1] == "2025-26"
+    assert len(collect.SEASONS) == 12
 
 
 def test_a_good_season_validates():

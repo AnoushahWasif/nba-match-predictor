@@ -42,8 +42,8 @@ def test_split_by_season():
 
 
 def test_split_refuses_unknown_seasons():
-    with pytest.raises(ValueError, match="2025-26"):
-        split(table(["2014-15", "2025-26"]))
+    with pytest.raises(ValueError, match="2026-27"):
+        split(table(["2014-15", "2026-27"]))
 
 
 def test_metrics_on_known_values():
