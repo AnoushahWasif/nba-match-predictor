@@ -1,4 +1,4 @@
-.PHONY: install lint format test data games elo features baselines train ablation
+.PHONY: install lint format test data games elo features baselines train ablation fresh
 
 install:
 	uv sync

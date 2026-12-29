@@ -1,0 +1,94 @@
+{
+  "season": "2025-26",
+  "games": 1230,
+  "last_game": "2026-04-12",
+  "games_with_one_tired_team": 301,
+  "coefficients": [
+    -0.0133,
+    -0.1388,
+    0.2304
+  ],
+  "plain Elo": {
+    "log_loss": 0.6008,
+    "brier": 0.2064,
+    "accuracy": 0.6813,
+    "auc": 0.7342,
+    "mean_predicted": 0.5744,
+    "home_win_rate": 0.5545,
+    "log_loss_95": [
+      0.5779,
+      0.6219
+    ],
+    "brier_95": [
+      0.1965,
+      0.2157
+    ],
+    "accuracy_95": [
+      0.6561,
+      0.7089
+    ]
+  },
+  "Elo + back-to-back adjustment": {
+    "log_loss": 0.6011,
+    "brier": 0.2067,
+    "accuracy": 0.6854,
+    "auc": 0.7333,
+    "mean_predicted": 0.5755,
+    "home_win_rate": 0.5545,
+    "log_loss_95": [
+      0.5785,
+      0.6224
+    ],
+    "brier_95": [
+      0.1968,
+      0.2161
+    ],
+    "accuracy_95": [
+      0.6593,
+      0.713
+    ]
+  },
+  "always home": {
+    "log_loss": 0.6884,
+    "brier": 0.2476,
+    "accuracy": 0.5545,
+    "auc": 0.5,
+    "mean_predicted": 0.579,
+    "home_win_rate": 0.5545,
+    "log_loss_95": [
+      0.6794,
+      0.6978
+    ],
+    "brier_95": [
+      0.2431,
+      0.2523
+    ],
+    "accuracy_95": [
+      0.5252,
+      0.5829
+    ]
+  },
+  "adjustment_minus_elo": 0.0003,
+  "adjustment_minus_elo_95": [
+    -0.0023,
+    0.0028
+  ],
+  "switch": false,
+  "run": {
+    "git_commit": "1c96eaa13e6906db7023fe7578918d2099654dbc",
+    "raw_sha256": {
+      "2014-15": "14aabb688426d2c71ec77f99b540d540badb55725633015afb786446228e3d81",
+      "2015-16": "ba3ae1d0049ae063b60c5b0bd5e7d8c6e9b4fe3352e1e7690dcefb32f18c1015",
+      "2016-17": "7a77312a4d854e89537fb9712a664f1b51792b108a4ba10bc4e175d94058ad19",
+      "2017-18": "3aea834a1f71826035b6a7cb50e69a6dcb6635094080ab61cef631a07bc8760c",
+      "2018-19": "74c238da0e5c28db60fda25a817ac9930bcbd1627bcbc102f0a289d1ee6ee786",
+      "2019-20": "e92b0bd109bdc3cae80e18664ff83c449eae07baf9081bcfd74e5415afd92bec",
+      "2020-21": "abb2484370d7ef3433afcdc296a5494dd77f89557b863bc2336a929c8a165d20",
+      "2021-22": "aef3363af184c16a7114908b30e10bfb18bf760cd736af471389a6f4df4a9943",
+      "2022-23": "599e98cb3264294fade471afc8b96146f862c42ae2d904d0c491a5a625be241e",
+      "2023-24": "1585e606f5404a199bfb7f2433014f3018010296074b01f692ee229689ca5686",
+      "2024-25": "0c46c29ce9536f4adbd5ce3eeec2b366ab15b29de29271ec2101deb6d9eb2f7d",
+      "2025-26": "e1e2ab43bdcc36d00605eb3436d91c5cc20b33e3205056150094e0cc7d08ec2b"
+    }
+  }
+}
