@@ -18,7 +18,7 @@ The output is a reproducible pipeline, notebooks, reports, and an `nba` CLI.
 | Item | Choice | Notes |
 |---|---|---|
 | Source | `nba_api` (MIT), an unofficial client for stats.nba.com. Endpoint `LeagueGameFinder`, one call per season, regular season only | Free, no key. Unofficial, so it can change or block without notice |
-| Seasons | 2014-15 to 2024-25: 11 seasons, about 13,000 games | Modern era only, so the older, slower game doesn't blur the features. 2019-20 (bubble, about 1,060 games) and 2020-21 (72 games a team, limited crowds) are kept and reported separately |
+| Seasons | 2014-15 to 2024-25: 11 seasons, about 13,000 games. 2025-26 was added later, for decision 13 only | Modern era only, so the older, slower game doesn't blur the features. 2019-20 (bubble, about 1,060 games) and 2020-21 (72 games a team, limited crowds) are kept and reported separately |
 | Terms | NBA.com terms of use: personal, non-commercial use | The data is never committed or re-hosted. A script downloads it to `data/` (git-ignored). Test fixtures are made-up games, not NBA data |
 | Reproducibility | Raw JSON cached per season, with its SHA-256 and download date in a manifest | Stats.nba.com can revise old rows. A new download is compared with the manifest and the differences are reported, not trusted blindly |
 
@@ -50,6 +50,7 @@ The output is a reproducible pipeline, notebooks, reports, and an `nba` CLI.
 | `games.py` | Team rows to one game row (home and away from the `MATCHUP` text, "vs." and "@"), with the two-rows-per-game check. More than 3 unreadable games in a season fails the build. Neutral-site games (both rows "away @ home") and bubble games are flagged |
 | `features.py` | Games played, win %, average margin, 10-game form, offensive and defensive rating so far this season; rest, back-to-backs and Elo (day 5). Past games only. First-game placeholders are neutral values, and the league rating comes from earlier dates only, never the whole table |
 | `train.py` / `evaluate.py` | Season split, baselines, models, calibration, bootstrap, run metadata |
+| `fresh.py` | Scores 2025-26 once for decision 13. Refuses a second run |
 | `model_store.py` | Hash-checked model save and load: the pickle is only loaded from bytes whose SHA-256 matches |
 | `cli.py` | `nba predict --home BOS --away NYK --date 2025-03-01` from cached data; `nba holdout`, run once |
 
@@ -80,6 +81,7 @@ flowchart LR
 | 10 | Models are saved with a SHA-256 manifest and loaded only from the checked bytes | A pickle runs code when loaded |
 | 11 | A model replaces Elo only if it beats Elo's validation log loss with a paired 95% interval clear of zero | On day 7, logistic regression and boosting with every feature landed within 0.004 of Elo (0.6418 vs 0.6411, interval −0.003 to +0.004). Without a measurable gain, the simpler model wins |
 | 12 | The CLI uses plain Elo. Plain Elo plus a back-to-back adjustment (Elo's log-odds kept fixed, only the shifts learned) is declared before the test set is opened as the one secondary model scored on it | Day 8 ablation: rest adds information (−0.0052 to −0.0009 inside the regression), but against plain Elo the adjustment's interval is −0.0038 to +0.0001, short of decision 11's bar. Form features add nothing once Elo is in |
+| 13 | The 2025-26 season decides whether the CLI adds the back-to-back adjustment. It switches only if the adjustment's log loss is lower, with both models' settings frozen. Written down before the season was downloaded ([#31](https://github.com/AnoushahWasif/nba-match-predictor/issues/31)) | Switching on the test result would have meant picking a model on the test set. A season nothing has used can decide fairly. The adjustment already cleared decision 11's bar on 3,690 test games, so one noisier season only has to agree on the direction |
 
 ## Threat model (STRIDE)
 
